@@ -3,10 +3,12 @@ package org.example.learn.spring.boot.validation.hello.model.request;
 import lombok.Data;
 import org.example.learn.spring.boot.validation.hello.common.validator.EnumValidator;
 import org.example.learn.spring.boot.validation.hello.model.AddressDto;
+import org.example.learn.spring.boot.validation.hello.model.HobbyDto;
 import org.springframework.util.StringUtils;
 
 import javax.validation.Valid;
 import javax.validation.constraints.AssertTrue;
+import java.util.List;
 
 @Data
 public class CreateUserRequest {
@@ -22,6 +24,9 @@ public class CreateUserRequest {
 
     @Valid
     private AddressDto address;
+
+    @Valid
+    private List<HobbyDto> hobbies;
 
     /**
      * @AssertTrue 本来是用于boolean类型的属性, 这里通过getter来检测"虚拟的boolean属性"
