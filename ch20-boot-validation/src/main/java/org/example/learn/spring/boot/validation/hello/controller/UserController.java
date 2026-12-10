@@ -1,7 +1,7 @@
 package org.example.learn.spring.boot.validation.hello.controller;
 
 import org.example.learn.spring.boot.validation.hello.common.CommonResult;
-import org.example.learn.spring.boot.validation.hello.model.User;
+import org.example.learn.spring.boot.validation.hello.model.UserDto;
 import org.example.learn.spring.boot.validation.hello.model.request.CreateUserRequest;
 import org.example.learn.spring.boot.validation.hello.model.request.QueryUserRequest;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,11 +20,11 @@ public class UserController {
 
     private static final AtomicLong userIdGenerator = new AtomicLong(1);
 
-    private Map<Long, User> users = new HashMap<>();
+    private Map<Long, UserDto> users = new HashMap<>();
 
     @PostMapping("/create")
-    public CommonResult<User> create(@Valid @RequestBody CreateUserRequest request) {
-        User user = User.builder()
+    public CommonResult<UserDto> create(@Valid @RequestBody CreateUserRequest request) {
+        UserDto user = UserDto.builder()
                 .id(userIdGenerator.getAndIncrement())
                 .name(request.getName())
                 .gender(request.getGender())
@@ -37,7 +37,7 @@ public class UserController {
     }
 
     @PostMapping("/getById")
-    public CommonResult<User> getById(@Valid @RequestBody QueryUserRequest request) {
+    public CommonResult<UserDto> getById(@Valid @RequestBody QueryUserRequest request) {
         return CommonResult.success(users.get(request.getId()));
     }
 }
